@@ -152,4 +152,24 @@
     };
   }
 </script>
+<script>
+/* Visit + store-tap counts (87th, 2026-11-28/29): the same no-cookie PostHog sender as boxremotebuddy.pages.dev. Sends: the visit,
+   a Play / App Store tap, and from_tv = whether the TV's QR code opened this page (never the box's address). */
+(function(){try{
+  var KEY='phc_DnPvfWaXV6aNYbRHsj8fazEgzEc3TpqxKMNoFfVnArtB', HOST='https://us.i.posthog.com/i/v0/e/';
+  var q=new URLSearchParams(location.search), ref=document.referrer||'', rd='';
+  try{rd=ref?new URL(ref).hostname:''}catch(e){}
+  var ua=navigator.userAgent, device=/Android/i.test(ua)?'android':/iPhone|iPad/i.test(ua)?'iphone':/Windows|Macintosh|Linux|CrOS/i.test(ua)?'desktop':'other';
+  var id=''; try{id=localStorage.getItem('brb_vid')||''}catch(e){}
+  if(!id){id='v-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('brb_vid',id)}catch(e){}}
+  var base={$current_url:location.origin+location.pathname,$referrer:ref?ref.split('?')[0]:'$direct',$referring_domain:rd||'$direct',
+    from_tv:q.has('box'),device:device,screen_width:screen.width,$process_person_profile:false,site:'setup-steps'};
+  var send=function(ev,extra){var p={};for(var k in base)p[k]=base[k];for(var k2 in extra||{})p[k2]=extra[k2];
+    try{fetch(HOST,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({api_key:KEY,event:ev,distinct_id:id,timestamp:new Date().toISOString(),properties:p})}).catch(function(){})}catch(e){}};
+  document.querySelectorAll('a[href*="play.google.com"],a[href*="apps.apple.com"]').forEach(function(a){
+    a.addEventListener('click',function(){send('site_click',{target:/apple/.test(a.href)?'appstore':'play'})});});
+  send('$pageview',{});
+}catch(e){}})();
+</script>
 </body></html>
